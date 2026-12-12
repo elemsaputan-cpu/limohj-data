@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>limohj Admin</title>
+<style>
+  :root { --bg:#111418; --card:#1b2026; --line:#2c343d; --text:#e8eaed; --mute:#9aa4af; --y:#fbbc04; --ok:#34a853; --bad:#ea4335; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; align-items:center; justify-content:space-between; padding:14px 18px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:18px; margin:0; color:var(--y); }
+  main { padding:18px; max-width:1100px; margin:0 auto; }
+  .hidden { display:none !important; }
+  .login { max-width:340px; margin:12vh auto; background:var(--card); padding:24px; border-radius:14px; border:1px solid var(--line); }
+  .login h2 { margin-top:0; color:var(--y); }
+  input, button { font:inherit; }
+  input[type=email], input[type=password], input[type=text] { width:100%; padding:10px 12px; margin:6px 0 12px; border-radius:8px; border:1px solid var(--line); background:#0e1114; color:var(--text); }
+  button { cursor:pointer; border:0; border-radius:8px; padding:9px 14px; font-weight:600; background:var(--y); color:#000; }
+  button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  button.bad { background:var(--bad); color:#fff; }
+  button.ok { background:var(--ok); color:#fff; }
+  button.sm { padding:6px 10px; font-size:13px; }
+  .err { color:var(--bad); min-height:20px; font-size:14px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .card .n { font-size:32px; font-weight:700; }
+  .card .l { color:var(--mute); font-size:13px; }
+  .bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; align-items:center; }
+  .bar input { margin:0; flex:1; min-width:180px; }
+  .tablewrap { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--mute); font-weight:600; font-size:12px; text-transform:uppercase; }
+  tr:last-child td { border-bottom:0; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; background:var(--mute); }
+  .dot.on { background:var(--ok); box-shadow:0 0 8px var(--ok); }
+  .dot.blk { background:var(--bad); }
+  code { font-family:ui-monospace,Consolas,monospace; }
+  .mute { color:var(--mute); }
+</style>
+</head>
+<body>
+
+<section id="setupView" class="login hidden" style="max-width:520px">
+  <h2>limohj Admin setup</h2>
+  <p class="mute" style="font-size:14px">One-time step. Paste the <b>firebaseConfig</b> block from Firebase (Project settings &gt; Your apps &gt; Web app). It is saved only in this browser.</p>
+  <label>Firebase config (paste the whole block)</label>
+  <textarea id="cfgText" rows="8" placeholder='const firebaseConfig = {&#10;  apiKey: "...",&#10;  authDomain: "...",&#10;  projectId: "...",&#10;  appId: "..."&#10;};' style="width:100%;padding:10px 12px;margin:6px 0 12px;border-radius:8px;border:1px solid var(--line);background:#0e1114;color:var(--text);font-family:ui-monospace,Consolas,monospace;font-size:13px"></textarea>
+  <label>Database URL (needed if it is not in the block above)</label>
+  <input id="cfgDb" type="text" placeholder="https://your-project-default-rtdb.region.firebasedatabase.app">
+  <div id="setupErr" class="err"></div>
+  <button id="saveCfg" style="width:100%">Save and continue</button>
+</section>
+
+<section id="loginView" class="login hidden">
+  <h2>limohj Admin</h2>
+  <form id="loginForm">
+    <label>Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label>Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <div id="loginErr" class="err"></div>
+    <button type="submit" style="width:100%">Log in</button>
+  </form>
+  <p style="text-align:center;margin:14px 0 0"><a href="#" id="resetCfg" class="mute" style="font-size:13px">Change Firebase setup</a></p>
+</section>
+
+<section id="appView" class="hidden">
+  <header>
+    <h1>limohj Admin</h1>
+    <div><span id="who" class="mute"></span> <button class="ghost sm" id="logoutBtn">Log out</button></div>
+  </header>
+  <main>
+    <div class="cards">
+      <div class="card"><div class="n" id="cOnline">0</div><div class="l">Online now</div></div>
+      <div class="card"><div class="n" id="cTotal">0</div><div class="l">Devices seen</div></div>
+      <div class="card"><div class="n" id="cBlocked">0</div><div class="l">Blocked</div></div>
+    </div>
+    <div class="bar">
+      <input id="search" type="text" placeholder="Search device ID or model...">
+      <input id="manualId" type="text" placeholder="Block a device ID manually" style="max-width:260px">
+      <button class="bad" id="manualBlock">Block</button>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Status</th><th>Device ID</th><th>Model</th><th>Android</th><th>App build</th><th>Last seen</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="mute" style="font-size:13px">"Online" = the app reported in within the last 2.5 minutes (it reports every minute while a channel is playing).</p>
+  </main>
+</section>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+const ONLINE_MS = 150000;   // 2.5 minutes
+let app, auth, db;
+const $ = id => document.getElementById(id);
+let devices = {}, blocked = {}, unsubs = [];
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+
+function ago(ms) {
+  if (!ms) return "never";
+  const s = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+  if (s < 10) return "just now";
+  if (s < 60) return s + "s ago";
+  if (s < 3600) return Math.floor(s / 60) + " min ago";
+  if (s < 86400) return Math.floor(s / 3600) + " h ago";
+  return Math.floor(s / 86400) + " d ago";
+}
+
+function render() {
+  const q = $("search").value.trim().toLowerCase();
+  const ids = new Set([...Object.keys(devices), ...Object.keys(blocked)]);
+  const now = Date.now();
+  let list = [...ids].map(id => {
+    const d = devices[id] || {};
+    return { id, model: d.model || "(never reported)", android: d.android || "", build: d.build ?? "",
+             lastSeen: d.lastSeen || 0, isBlocked: !!blocked[id], online: !!d.lastSeen && now - d.lastSeen < ONLINE_MS };
+  });
+  const online = list.filter(x => x.online && !x.isBlocked).length;
+  $("cOnline").textContent = online;
+  $("cTotal").textContent = Object.keys(devices).length;
+  $("cBlocked").textContent = Object.keys(blocked).length;
+  if (q) list = list.filter(x => x.id.toLowerCase().includes(q) || x.model.toLowerCase().includes(q));
+  list.sort((a, b) => (b.online - a.online) || (b.lastSeen - a.lastSeen));
+  $("rows").innerHTML = list.map(x => {
+    const dot = x.isBlocked ? "blk" : x.online ? "on" : "";
+    const label = x.isBlocked ? "Blocked" : x.online ? "Online" : "Offline";
+    const btn = x.isBlocked
+      ? `<button class="ok sm" data-act="unblock" data-id="${esc(x.id)}">Unblock</button>`
+      : `<button class="bad sm" data-act="block" data-id="${esc(x.id)}">Block</button>`;
+    return `<tr><td><span class="dot ${dot}"></span>${label}</td><td><code>${esc(x.id)}</code></td><td>${esc(x.model)}</td><td>${esc(x.android)}</td><td>${esc(x.build)}</td><td>${ago(x.lastSeen)}</td><td>${btn}</td></tr>`;
+  }).join("") || `<tr><td colspan="7" class="mute">No devices yet.</td></tr>`;
+}
+
+$("rows").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-act]");
+  if (!b) return;
+  const id = b.dataset.id;
+  try {
+    if (b.dataset.act === "block") {
+      if (!confirm("Block device " + id + "?")) return;
+      await set(ref(db, "blocked/" + id), true);
+    } else {
+      await remove(ref(db, "blocked/" + id));
+    }
+  } catch (err) { alert("Failed: " + err.message); }
+});
+
+$("manualBlock").addEventListener("click", async () => {
+  const id = $("manualId").value.trim();
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(id)) { alert("Not a valid device ID."); return; }
+  try { await set(ref(db, "blocked/" + id), true); $("manualId").value = ""; }
+  catch (err) { alert("Failed: " + err.message); }
+});
+
+$("search").addEventListener("input", render);
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("loginErr").textContent = "";
+  try { await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value); }
+  catch (err) { $("loginErr").textContent = "Login failed. Check your email and password."; }
+});
+
+$("logoutBtn").addEventListener("click", () => signOut(auth));
+
+function parseCfg(text, dbUrl) {
+  const cfg = {};
+  for (const k of ["apiKey", "authDomain", "projectId", "appId", "databaseURL"]) {
+    const m = text.match(new RegExp(k + "\\s*:\\s*[\"']([^\"']+)[\"']"));
+    if (m) cfg[k] = m[1];
+  }
+  if (dbUrl && dbUrl.trim()) cfg.databaseURL = dbUrl.trim().replace(/\/+$/, "");
+  if (cfg.databaseURL) cfg.databaseURL = cfg.databaseURL.replace(/\/+$/, "");
+  if (!cfg.authDomain && cfg.projectId) cfg.authDomain = cfg.projectId + ".firebaseapp.com";
+  return cfg;
+}
+
+function boot(cfg) {
+  app = initializeApp(cfg);
+  auth = getAuth(app);
+  db = getDatabase(app);
+  $("setupView").classList.add("hidden");
+  onAuthStateChanged(auth, user => {
+    unsubs.forEach(u => u()); unsubs = []; devices = {}; blocked = {};
+    if (!user) {
+      $("appView").classList.add("hidden");
+      $("loginView").classList.remove("hidden");
+      $("password").value = "";
+      return;
+    }
+    $("loginView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
+    $("who").textContent = user.email;
+    unsubs.push(onValue(ref(db, "devices"), s => { devices = s.val() || {}; render(); },
+      err => alert("Cannot read devices: " + err.message + "\nCheck the database rules and Admin UID.")));
+    unsubs.push(onValue(ref(db, "blocked"), s => { blocked = s.val() || {}; render(); }));
+  });
+}
+
+$("saveCfg").addEventListener("click", () => {
+  const cfg = parseCfg($("cfgText").value, $("cfgDb").value);
+  if (!cfg.apiKey || !cfg.projectId || !cfg.databaseURL) {
+    $("setupErr").textContent = "Missing apiKey, projectId or database URL. Paste the whole block and fill in the database URL.";
+    return;
+  }
+  localStorage.setItem("limohjCfg", JSON.stringify(cfg));
+  boot(cfg);
+});
+
+$("resetCfg").addEventListener("click", e => {
+  e.preventDefault();
+  localStorage.removeItem("limohjCfg");
+  location.reload();
+});
+
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem("limohjCfg") || "null"); } catch (e) { }
+if (saved && saved.apiKey && saved.databaseURL) boot(saved);
+else $("setupView").classList.remove("hidden");
+
+setInterval(render, 10000);   // keeps "last seen" and online status fresh
+</script>
+</body>
+</html>

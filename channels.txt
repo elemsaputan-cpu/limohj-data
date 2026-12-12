@@ -1,0 +1,54 @@
+# limohj channel list  (developer-only file, never shown in the app)
+# Format:  Channel Name | link      (one channel per line)
+# - The app opens on the channel watched last time. The first channel in this list plays on first
+#   launch, or if the last-watched channel is no longer in the list.
+# - Lines starting with # are ignored.
+# - You can also write just the id after the bar, e.g.  GMA | gma7
+# - Commit changes to this file on GitHub; the app picks them up the next time it opens.
+
+
+GMA | https://streamflix.stream/iptv/watch/gma7
+Kapamilya Channel | https://streamflix.stream/iptv/watch/ic_117
+ALL TV | https://streamflix.stream/iptv/watch/ic_88
+TV5 | https://streamflix.stream/iptv/watch/ci_5
+A2Z | https://streamflix.stream/iptv/watch/ci_27
+PBB Collab 3.0 | https://streamflix.stream/iptv/watch/pbb-collab-3.0-extra
+Jeepney TV | https://www.streamflix.stream/iptv/watch/ic_102
+Kapatid Channel | https://www.streamflix.stream/iptv/watch/ci_1
+GTV | https://www.streamflix.stream/iptv/watch/125
+DZMM Teleradyo | https://streamflix.stream/iptv/watch/ic_101
+Bilyonaryo Channel | https://www.streamflix.stream/iptv/watch/ic_64
+One News | https://www.streamflix.stream/iptv/watch/88
+NET 25 | https://www.streamflix.stream/iptv/watch/ic_44
+CNN | https://www.streamflix.stream/iptv/watch/ci_25
+PBO | https://www.streamflix.stream/iptv/watch/ic_37
+Cinema One | https://streamflix.stream/iptv/watch/ic_107
+Celestial Movies Pinoy | https://www.streamflix.stream/iptv/watch/ic_38
+Cinemo! | https://www.streamflix.stream/iptv/watch/ic_108
+VIVA Cinema | https://www.streamflix.stream/iptv/watch/ic_34
+HBO | https://www.streamflix.stream/iptv/watch/ic_32
+Tap Movies | https://www.streamflix.stream/iptv/watch/ci_65
+Lotus Macau | https://www.streamflix.stream/iptv/watch/ci_19
+Cartoon Network | https://www.streamflix.stream/iptv/watch/ci_23
+Nick Jr. | https://www.streamflix.stream/iptv/watch/154
+Nickelodeon | https://www.streamflix.stream/iptv/watch/ci_77
+Dreamworks | https://www.streamflix.stream/iptv/watch/ci_28
+Moonbug | https://www.streamflix.stream/iptv/watch/ci_61
+IBC13 | https://www.streamflix.stream/iptv/watch/ci_67
+INC TV | https://www.streamflix.stream/iptv/watch/105
+RPTV | https://www.streamflix.stream/iptv/watch/ci_13
+SMNI | https://www.streamflix.stream/iptv/watch/ic_77
+UNTV | https://www.streamflix.stream/iptv/watch/ic_43
+ANC | https://www.streamflix.stream/iptv/watch/ic_97
+PBA Rush | https://streamflix.stream/iptv/watch/ci_2
+Tap Sports | https://www.streamflix.stream/iptv/watch/ci_29
+NBA TV | https://www.streamflix.stream/iptv/watch/ci_6
+AXN | https://www.streamflix.stream/iptv/watch/ci_68
+Asian Food Network | https://www.streamflix.stream/iptv/watch/ci_53
+BBC Earth | https://www.streamflix.stream/iptv/watch/ci_32
+Animal Planet | https://www.streamflix.stream/iptv/watch/ci_20
+MYX PH | https://www.streamflix.stream/iptv/watch/ic_103
+Warner TV | https://www.streamflix.stream/iptv/watch/ic_50
+Yes FM | https://www.streamflix.stream/iptv/watch/279
+Love Radio | https://www.streamflix.stream/iptv/watch/270
+
