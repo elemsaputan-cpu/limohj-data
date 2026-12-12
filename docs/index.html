@@ -79,13 +79,13 @@
       <div class="card"><div class="n" id="cBlocked">0</div><div class="l">Blocked</div></div>
     </div>
     <div class="bar">
-      <input id="search" type="text" placeholder="Search device ID or model...">
+      <input id="search" type="text" placeholder="Search nickname, device ID or model...">
       <input id="manualId" type="text" placeholder="Block a device ID manually" style="max-width:260px">
       <button class="bad" id="manualBlock">Block</button>
     </div>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>Status</th><th>Device ID</th><th>Model</th><th>Android</th><th>App build</th><th>Last seen</th><th></th></tr></thead>
+        <thead><tr><th>Status</th><th>Nickname</th><th>Device ID</th><th>Model</th><th>Android</th><th>App build</th><th>Last seen</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -121,14 +121,14 @@ function render() {
   const now = Date.now();
   let list = [...ids].map(id => {
     const d = devices[id] || {};
-    return { id, model: d.model || "(never reported)", android: d.android || "", build: d.build ?? "",
+    return { id, nickname: d.nickname || "", model: d.model || "(never reported)", android: d.android || "", build: d.build ?? "",
              lastSeen: d.lastSeen || 0, isBlocked: !!blocked[id], online: !!d.lastSeen && now - d.lastSeen < ONLINE_MS };
   });
   const online = list.filter(x => x.online && !x.isBlocked).length;
   $("cOnline").textContent = online;
   $("cTotal").textContent = Object.keys(devices).length;
   $("cBlocked").textContent = Object.keys(blocked).length;
-  if (q) list = list.filter(x => x.id.toLowerCase().includes(q) || x.model.toLowerCase().includes(q));
+  if (q) list = list.filter(x => x.id.toLowerCase().includes(q) || x.model.toLowerCase().includes(q) || x.nickname.toLowerCase().includes(q));
   list.sort((a, b) => (b.online - a.online) || (b.lastSeen - a.lastSeen));
   $("rows").innerHTML = list.map(x => {
     const dot = x.isBlocked ? "blk" : x.online ? "on" : "";
@@ -136,8 +136,8 @@ function render() {
     const btn = x.isBlocked
       ? `<button class="ok sm" data-act="unblock" data-id="${esc(x.id)}">Unblock</button>`
       : `<button class="bad sm" data-act="block" data-id="${esc(x.id)}">Block</button>`;
-    return `<tr><td><span class="dot ${dot}"></span>${label}</td><td><code>${esc(x.id)}</code></td><td>${esc(x.model)}</td><td>${esc(x.android)}</td><td>${esc(x.build)}</td><td>${ago(x.lastSeen)}</td><td>${btn}</td></tr>`;
-  }).join("") || `<tr><td colspan="7" class="mute">No devices yet.</td></tr>`;
+    return `<tr><td><span class="dot ${dot}"></span>${label}</td><td>${x.nickname ? "<b>" + esc(x.nickname) + "</b>" : '<span class="mute">-</span>'}</td><td><code>${esc(x.id)}</code></td><td>${esc(x.model)}</td><td>${esc(x.android)}</td><td>${esc(x.build)}</td><td>${ago(x.lastSeen)}</td><td>${btn}</td></tr>`;
+  }).join("") || `<tr><td colspan="8" class="mute">No devices yet.</td></tr>`;
 }
 
 $("rows").addEventListener("click", async e => {
