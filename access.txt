@@ -1,0 +1,11 @@
+# limohj Access+ channel list (developer-only file; the channels of Settings > Access+)
+# Same format as channels.txt:   Channel Name | link      (one per line)
+# This copy is only the built-in backup. The live list is access.txt in the root of the limohj-data repo:
+# edit it there on GitHub and open apps pick the change up the next time Access+ is opened.
+# Lines starting with # are ignored.
+
+Barely Legal | https://streamflix.stream/iptv/watch/barely-legal
+Brazzers | https://streamflix.stream/iptv/watch/brazzers-tv-europe
+Playboy | https://streamflix.stream/iptv/watch/playboy-tv
+French Lover | https://streamflix.stream/iptv/watch/french-lover
+Babes TV | https://streamflix.stream/iptv/watch/babes-tv
