@@ -79,13 +79,13 @@
       <div class="card"><div class="n" id="cBlocked">0</div><div class="l">Blocked</div></div>
     </div>
     <div class="bar">
-      <input id="search" type="text" placeholder="Search device ID or model...">
+      <input id="search" type="text" placeholder="Search device ID, nickname or model...">
       <input id="manualId" type="text" placeholder="Block a device ID manually" style="max-width:260px">
       <button class="bad" id="manualBlock">Block</button>
     </div>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>Status</th><th>Device ID</th><th>Model</th><th>Android</th><th>App build</th><th>Last seen</th><th>Access+ PIN</th><th></th></tr></thead>
+        <thead><tr><th>Status</th><th>Device ID</th><th>Nickname</th><th>Model</th><th>Android</th><th>App build</th><th>Last seen</th><th>Access+ PIN</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -102,8 +102,6 @@ const ONLINE_MS = 150000;   // 2.5 minutes
 let app, auth, db;
 const $ = id => document.getElementById(id);
 let devices = {}, blocked = {}, pins = {}, unsubs = [];
-const revealed = new Set();   // device IDs whose Access+ PIN is currently shown
-let pinWarned = false;
 
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
 
@@ -119,18 +117,20 @@ function ago(ms) {
 
 function render() {
   const q = $("search").value.trim().toLowerCase();
-  const ids = new Set([...Object.keys(devices), ...Object.keys(blocked), ...Object.keys(pins)]);
+  const ids = new Set([...Object.keys(devices), ...Object.keys(blocked)]);
   const now = Date.now();
   let list = [...ids].map(id => {
     const d = devices[id] || {};
-    return { id, model: d.model || "(never reported)", android: d.android || "", build: d.build ?? "",
+    const p = pins[id] || {};
+    return { id, nickname: d.nickname || "", pin: p.pin || "",
+             model: d.model || "(never reported)", android: d.android || "", build: d.build ?? "",
              lastSeen: d.lastSeen || 0, isBlocked: !!blocked[id], online: !!d.lastSeen && now - d.lastSeen < ONLINE_MS };
   });
   const online = list.filter(x => x.online && !x.isBlocked).length;
   $("cOnline").textContent = online;
   $("cTotal").textContent = Object.keys(devices).length;
   $("cBlocked").textContent = Object.keys(blocked).length;
-  if (q) list = list.filter(x => x.id.toLowerCase().includes(q) || x.model.toLowerCase().includes(q));
+  if (q) list = list.filter(x => x.id.toLowerCase().includes(q) || x.model.toLowerCase().includes(q) || x.nickname.toLowerCase().includes(q));
   list.sort((a, b) => (b.online - a.online) || (b.lastSeen - a.lastSeen));
   $("rows").innerHTML = list.map(x => {
     const dot = x.isBlocked ? "blk" : x.online ? "on" : "";
@@ -138,30 +138,14 @@ function render() {
     const btn = x.isBlocked
       ? `<button class="ok sm" data-act="unblock" data-id="${esc(x.id)}">Unblock</button>`
       : `<button class="bad sm" data-act="block" data-id="${esc(x.id)}">Block</button>`;
-    const p = pins[x.id];
-    let pinCell = `<span class="mute">&mdash;</span>`;
-    if (p && p.pin) {
-      pinCell = revealed.has(x.id)
-        ? `<code style="font-size:16px;letter-spacing:2px">${esc(p.pin)}</code> <button class="ghost sm" data-act="pin" data-id="${esc(x.id)}">Hide</button> <span class="mute" style="font-size:12px">(set ${ago(p.at)})</span>`
-        : `<button class="ghost sm" data-act="pin" data-id="${esc(x.id)}">Show PIN</button>`;
-    }
-    return `<tr><td><span class="dot ${dot}"></span>${label}</td><td><code>${esc(x.id)}</code></td><td>${esc(x.model)}</td><td>${esc(x.android)}</td><td>${esc(x.build)}</td><td>${ago(x.lastSeen)}</td><td>${pinCell}</td><td>${btn}</td></tr>`;
-  }).join("") || `<tr><td colspan="8" class="mute">No devices yet.</td></tr>`;
+    return `<tr><td><span class="dot ${dot}"></span>${label}</td><td><code>${esc(x.id)}</code></td><td>${x.nickname ? esc(x.nickname) : '<span class="mute">&mdash;</span>'}</td><td>${esc(x.model)}</td><td>${esc(x.android)}</td><td>${esc(x.build)}</td><td>${ago(x.lastSeen)}</td><td>${x.pin ? "<code>" + esc(x.pin) + "</code>" : '<span class="mute">&mdash;</span>'}</td><td>${btn}</td></tr>`;
+  }).join("") || `<tr><td colspan="9" class="mute">No devices yet.</td></tr>`;
 }
 
 $("rows").addEventListener("click", async e => {
   const b = e.target.closest("button[data-act]");
   if (!b) return;
   const id = b.dataset.id;
-  if (b.dataset.act === "pin") {
-    if (revealed.has(id)) { revealed.delete(id); }
-    else {
-      revealed.add(id);
-      setTimeout(() => { revealed.delete(id); render(); }, 20000);   // hides itself again after 20 seconds
-    }
-    render();
-    return;
-  }
   try {
     if (b.dataset.act === "block") {
       if (!confirm("Block device " + id + "?")) return;
@@ -208,7 +192,7 @@ function boot(cfg) {
   db = getDatabase(app);
   $("setupView").classList.add("hidden");
   onAuthStateChanged(auth, user => {
-    unsubs.forEach(u => u()); unsubs = []; devices = {}; blocked = {}; pins = {}; revealed.clear();
+    unsubs.forEach(u => u()); unsubs = []; devices = {}; blocked = {}; pins = {};
     if (!user) {
       $("appView").classList.add("hidden");
       $("loginView").classList.remove("hidden");
@@ -222,7 +206,7 @@ function boot(cfg) {
       err => alert("Cannot read devices: " + err.message + "\nCheck the database rules and Admin UID.")));
     unsubs.push(onValue(ref(db, "blocked"), s => { blocked = s.val() || {}; render(); }));
     unsubs.push(onValue(ref(db, "pins"), s => { pins = s.val() || {}; render(); },
-      err => { if (!pinWarned) { pinWarned = true; alert("Cannot read Access+ PINs: " + err.message + "\nAdd the \"pins\" block to the database rules (see the update guide)."); } }));
+      err => console.warn("Cannot read pins: " + err.message)));
   });
 }
 
