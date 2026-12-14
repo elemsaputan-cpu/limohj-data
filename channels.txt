@@ -45,13 +45,6 @@ Baby Shark TV 2 | https://streamflix.stream/iptv/watch/pl_30
 Moonbug | https://www.streamflix.stream/iptv/watch/ci_61
 BabyFirst | https://streamflix.stream/iptv/watch/kids_21
 Dora TV | https://www.streamflix.stream/iptv/watch/pl_147
-IBC13 | https://www.streamflix.stream/iptv/watch/ci_67
-INC TV | https://www.streamflix.stream/iptv/watch/105
-RPTV | https://www.streamflix.stream/iptv/watch/ci_13
-SMNI | https://www.streamflix.stream/iptv/watch/ic_77
-UNTV | https://www.streamflix.stream/iptv/watch/ic_43
-Aliw Channel | https://www.streamflix.stream/iptv/watch/ic_54
-Metro Channel | https://www.streamflix.stream/iptv/watch/ic_105
 NBA TV | https://www.streamflix.stream/iptv/watch/ci_6
 PBA Rush | https://streamflix.stream/iptv/watch/ci_2
 Tap Sports | https://www.streamflix.stream/iptv/watch/ci_29
@@ -60,6 +53,13 @@ SolarSports | https://www.streamflix.stream/iptv/watch/ic_39
 UAAP Varsity | https://www.streamflix.stream/iptv/watch/ci_9
 NCAA NXT | https://www.streamflix.stream/iptv/watch/ci_4
 UFC | https://www.streamflix.stream/iptv/watch/pl_418
+IBC13 | https://www.streamflix.stream/iptv/watch/ci_67
+INC TV | https://www.streamflix.stream/iptv/watch/105
+RPTV | https://www.streamflix.stream/iptv/watch/ci_13
+SMNI | https://www.streamflix.stream/iptv/watch/ic_77
+UNTV | https://www.streamflix.stream/iptv/watch/ic_43
+Aliw Channel | https://www.streamflix.stream/iptv/watch/ic_54
+Metro Channel | https://www.streamflix.stream/iptv/watch/ic_105
 DepEd Channel | https://www.streamflix.stream/iptv/watch/ci_41
 Discovery | https://www.streamflix.stream/iptv/watch/ci_33
 History | https://www.streamflix.stream/iptv/watch/ci_52
