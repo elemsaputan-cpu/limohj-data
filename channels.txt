@@ -17,10 +17,15 @@ Jeepney TV | https://www.streamflix.stream/iptv/watch/ic_102
 Kapatid Channel | https://www.streamflix.stream/iptv/watch/ci_1
 GTV | https://www.streamflix.stream/iptv/watch/125
 DZMM Teleradyo | https://streamflix.stream/iptv/watch/ic_101
+DZRH TV | https://www.streamflix.stream/iptv/watch/ic_87
 Bilyonaryo Channel | https://www.streamflix.stream/iptv/watch/ic_64
 One News | https://www.streamflix.stream/iptv/watch/88
 NET 25 | https://www.streamflix.stream/iptv/watch/ic_44
 CNN | https://www.streamflix.stream/iptv/watch/ci_25
+ANC | https://www.streamflix.stream/iptv/watch/ic_97
+Abante News | https://www.streamflix.stream/iptv/watch/ci_8
+One PH | https://www.streamflix.stream/iptv/watch/ic_14
+PTV 4 | https://www.streamflix.stream/iptv/watch/ic_40
 PBO | https://www.streamflix.stream/iptv/watch/ic_37
 Cinema One | https://streamflix.stream/iptv/watch/ic_107
 Celestial Movies Pinoy | https://www.streamflix.stream/iptv/watch/ic_38
@@ -28,7 +33,9 @@ Cinemo! | https://www.streamflix.stream/iptv/watch/ic_108
 VIVA Cinema | https://www.streamflix.stream/iptv/watch/ic_34
 HBO | https://www.streamflix.stream/iptv/watch/ic_32
 Tap Movies | https://www.streamflix.stream/iptv/watch/ci_65
-Lotus Macau | https://www.streamflix.stream/iptv/watch/ci_19
+Hits Movies | https://www.streamflix.stream/iptv/watch/ci_60
+Paramount Movie Channel | https://www.streamflix.stream/iptv/watch/pl_268
+Paramount+ Picks | https://www.streamflix.stream/iptv/watch/pl_269
 Cartoon Network | https://www.streamflix.stream/iptv/watch/ci_23
 Nick Jr. | https://www.streamflix.stream/iptv/watch/154
 Nickelodeon | https://www.streamflix.stream/iptv/watch/ci_77
@@ -36,22 +43,40 @@ Dreamworks | https://www.streamflix.stream/iptv/watch/ci_28
 Baby Shark TV HD | https://streamflix.stream/iptv/watch/kids_20
 Baby Shark TV 2 | https://streamflix.stream/iptv/watch/pl_30
 Moonbug | https://www.streamflix.stream/iptv/watch/ci_61
-BABYFIRST | https://streamflix.stream/iptv/watch/kids_21
+BabyFirst | https://streamflix.stream/iptv/watch/kids_21
+Dora TV | https://www.streamflix.stream/iptv/watch/pl_147
 IBC13 | https://www.streamflix.stream/iptv/watch/ci_67
 INC TV | https://www.streamflix.stream/iptv/watch/105
 RPTV | https://www.streamflix.stream/iptv/watch/ci_13
 SMNI | https://www.streamflix.stream/iptv/watch/ic_77
 UNTV | https://www.streamflix.stream/iptv/watch/ic_43
-ANC | https://www.streamflix.stream/iptv/watch/ic_97
+Aliw Channel | https://www.streamflix.stream/iptv/watch/ic_54
+Metro Channel | https://www.streamflix.stream/iptv/watch/ic_105
+NBA TV | https://www.streamflix.stream/iptv/watch/ci_6
 PBA Rush | https://streamflix.stream/iptv/watch/ci_2
 Tap Sports | https://www.streamflix.stream/iptv/watch/ci_29
-NBA TV | https://www.streamflix.stream/iptv/watch/ci_6
-AXN | https://www.streamflix.stream/iptv/watch/ci_68
-Asian Food Network | https://www.streamflix.stream/iptv/watch/ci_53
+One Sports | https://www.streamflix.stream/iptv/watch/ic_45
+SolarSports | https://www.streamflix.stream/iptv/watch/ic_39
+UAAP Varsity | https://www.streamflix.stream/iptv/watch/ci_9
+NCAA NXT | https://www.streamflix.stream/iptv/watch/ci_4
+UFC | https://www.streamflix.stream/iptv/watch/pl_418
+DepEd Channel | https://www.streamflix.stream/iptv/watch/ci_41
+Discovery | https://www.streamflix.stream/iptv/watch/ci_33
+History | https://www.streamflix.stream/iptv/watch/ci_52
 Nat Geo WILD | https://streamflix.stream/iptv/watch/231
 BBC Earth | https://www.streamflix.stream/iptv/watch/ci_32
 Animal Planet | https://www.streamflix.stream/iptv/watch/ci_20
-MYX PH | https://www.streamflix.stream/iptv/watch/ic_103
+MrBeast | https://www.streamflix.stream/iptv/watch/rk_146
+AXN | https://www.streamflix.stream/iptv/watch/ci_68
+Asian Food Network | https://www.streamflix.stream/iptv/watch/ci_53
 Warner TV | https://www.streamflix.stream/iptv/watch/ic_50
+HITS | https://www.streamflix.stream/iptv/watch/ci_45
+KBS World | https://www.streamflix.stream/iptv/watch/ci_35
+Kix | https://www.streamflix.stream/iptv/watch/ic_109
+Living Asia Channel | https://www.streamflix.stream/iptv/watch/ic_74
+MYX PH | https://www.streamflix.stream/iptv/watch/ic_103
+MTV Pluto | https://www.streamflix.stream/iptv/watch/pl_243
 Yes FM | https://www.streamflix.stream/iptv/watch/279
 Love Radio | https://www.streamflix.stream/iptv/watch/270
+TikTok Radio | https://www.streamflix.stream/iptv/watch/rk_221
+
